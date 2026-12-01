@@ -11,7 +11,7 @@ def setup_logger(name:str = "snackstack") -> logging.Logger:
     if not logger.handlers:
         ch = logging.StreamHandler(sys.stdout)
         ch.setFormatter(logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s"))
-        ch.setLevel(logging.DEBUG)
+        ch.setLevel(logging.INFO)
         logger.addHandler(ch)
 
     logger.setLevel(logging.INFO)
