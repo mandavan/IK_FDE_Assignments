@@ -1,5 +1,5 @@
 # create a @tool function get_order_status that searches by order ID, tracking ID, or email
-from langchain.tools import tool
+from langchain_core.tools import tool
 from snackstack.data.orders import orders
 
 @tool
