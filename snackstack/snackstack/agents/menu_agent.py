@@ -5,9 +5,9 @@ from snackstack.config import llm
 from snackstack.logger import setup_logger
 from snackstack.state import StackState
 from snackstack.tools.menu_tools import search_menu_catalog
+from langgraph.types import Command
 
 logger = setup_logger("menu_agent")
-
 
 def menu_agent_node(state: StackState) -> dict:
     """
@@ -52,4 +52,10 @@ def menu_agent_node(state: StackState) -> dict:
             else:
                 logger.warning(f"Unknown tool: {tool_name}")
 
-    return {"menu_response": response}
+    # Update state + explicitly route to synthesizer
+    return Command(
+        update={
+            "menu_response": response,
+        },
+        goto="synthesizer_node",
+    )
