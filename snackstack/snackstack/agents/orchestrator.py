@@ -20,7 +20,7 @@ class OrchestratorResult(BaseModel):
 class OrchestratorOutput(BaseModel):
     results: list[OrchestratorResult] = Field(..., description="A list of selected agents and their reasoning")
 
-def orchestrator_node(state: StackState) -> list[OrchestratorResult]:
+def orchestrator_node(state: StackState) -> dict[str, str]:
     """
     Orchestrator node that receives a user query and decides which agent(s) to use to answer the query.
     
@@ -34,4 +34,9 @@ def orchestrator_node(state: StackState) -> list[OrchestratorResult]:
     orchestrator_prompt_template = ChatPromptTemplate.from_template(orchestrator_prompt)
     prompt = orchestrator_prompt_template.format_prompt(user_query=user_query)
     result = orchestrator.invoke(prompt)
-    return result.results
+
+    selected_agents = [item.agent for item in result.results]
+    for item in result.results:
+        logger.info(f"Selected {item.agent}: {item.reasoning}")
+
+    return {"route": ", ".join(selected_agents)}

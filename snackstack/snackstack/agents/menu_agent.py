@@ -6,10 +6,11 @@ from snackstack.logger import setup_logger
 from snackstack.state import StackState
 from snackstack.tools.menu_tools import search_menu_catalog
 from langgraph.types import Command
+from typing import Literal
 
 logger = setup_logger("menu_agent")
 
-def menu_agent_node(state: StackState) -> dict:
+def menu_agent_node(state: StackState) -> Command[Literal["synthesizer_node"]]:
     """
     Menu Agent node that receives a user query and uses the search_menu_catalog tool to answer the query.
 

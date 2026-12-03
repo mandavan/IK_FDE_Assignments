@@ -8,11 +8,12 @@ from snackstack.logger import setup_logger
 from snackstack.state import StackState
 from snackstack.tools.order_tools import get_order_status
 from langgraph.types import Command, interrupt
+from typing import Literal
 
 ORDER_ID_PATTERN = r"\bORD-\d+\b"
 logger = setup_logger("order_agent")
 
-def order_agent_node(state: StackState):
+def order_agent_node(state: StackState) -> Command[Literal["synthesizer_node"]]:
     """Node for handling order-related queries."""
     user_query = state.get("user_query")
     menu_llm = llm.bind_tools([get_order_status])
@@ -25,7 +26,7 @@ def order_agent_node(state: StackState):
 
     else:
         # 2. Identifier not found, pause graph
-        order_id = state.interrupt(
+        order_id = interrupt(
             {
                 "type": "missing_order_id",
                 "message": "Please provide the order ID, for example ORD-123."
